@@ -222,3 +222,81 @@ footer {
   h2 { font-size: 1.55rem; margin-top: 3.25rem; }
   .summary { padding: 1.25rem 1.25rem 0.5rem; }
 }
+
+
+/* =========================================================
+   Apple-style layer: system typeface, wider text column,
+   centred headlines, white cards on a light grey ground.
+   ========================================================= */
+:root {
+  --paper:  #F5F5F7;
+  --panel:  #FFFFFF;
+  --ink:    #1D1D1F;
+  --ink-2:  #6E6E73;
+  --rule:   #D2D2D7;
+  --accent: #0071E3;
+  --serif: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --sans:  -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --measure: 52rem;
+  --wide: 68rem;
+}
+body {
+  font-size: 1.125rem; line-height: 1.6; letter-spacing: -0.003em;
+  font-feature-settings: "kern"; -webkit-font-smoothing: antialiased;
+  padding: 0 1.5rem 5rem;
+}
+h1, h2 { font-family: var(--display); text-align: center; letter-spacing: -0.03em; }
+h1 { font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1.02; font-weight: 700; margin-bottom: 1.5rem; }
+h2 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.08; font-weight: 700; margin: 7rem 0 1.5rem; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; color: var(--accent); }
+
+.hero { padding-top: 6rem; }
+.deck { font-size: clamp(1.25rem, 2.2vw, 1.6rem); line-height: 1.4; max-width: 44rem; margin: 0 auto; text-align: center; color: var(--ink-2); }
+
+figure.wide {
+  background: var(--panel); border-radius: 22px; padding: 2rem 2.25rem 1.75rem;
+  margin-top: 2.5rem;
+}
+.ledger-figure { margin-top: 3.5rem; }
+.controls { justify-content: center; margin-bottom: 1.5rem; }
+figcaption { font-size: 0.8125rem; color: var(--ink-2); margin-top: 1.25rem; }
+.ledger-figure figcaption { justify-content: center; }
+
+/* pill-shaped segmented controls */
+.seg { background: #E8E8ED; border: 0; border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border-radius: 999px; padding: 0.42rem 1rem; color: var(--ink); font-weight: 500; transition: background 160ms, box-shadow 160ms; }
+.seg button + button { border-left: 0; }
+.seg button[aria-checked="true"] { background: var(--panel); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.seg button:hover:not([aria-checked="true"]) { background: rgba(255,255,255,.55); color: var(--ink); }
+select { border-radius: 10px; border-color: var(--rule); background: var(--panel); padding: 0.45rem 0.75rem; }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible, a:focus-visible { outline-color: var(--accent); }
+
+.table-scroll { background: transparent; padding: 0; border-radius: 0; }
+#results th:nth-child(3), #results td:nth-child(3) { background: #F5F5F7; }
+#results thead th { border-bottom-color: var(--rule); }
+.readout { font-size: 1.15rem; max-width: none; margin-top: 1.5rem; }
+
+.summary {
+  background: var(--panel); border-left: 0; border-radius: 22px;
+  padding: 2.75rem 3rem 2rem; margin-top: 6rem;
+}
+.summary h2 { margin-bottom: 2rem; }
+
+summary { color: var(--accent); font-weight: 500; }
+details { border-top-color: var(--rule); }
+.questions li::marker { color: var(--ink-2); }
+
+footer { text-align: center; border-top-color: var(--rule); margin-top: 7rem; }
+
+#tooltip { background: rgba(29,29,31,.92); border-radius: 10px; backdrop-filter: blur(8px); }
+
+@media (max-width: 640px) {
+  body { padding: 0 1rem 3rem; font-size: 1.0625rem; }
+  .hero { padding-top: 3rem; }
+  h2 { margin-top: 4.5rem; }
+  figure.wide { padding: 1.25rem 1rem; border-radius: 16px; }
+  .seg button { white-space: nowrap; padding: 0.4rem 0.65rem; font-size: 0.8125rem; }
+  .summary { padding: 1.75rem 1.25rem 1rem; }
+}
