@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the rains fail: economic shocks and civil conflict in Africa</title>
+<meta name="description" content="An interactive look at Miguel, Satyanath and Sergenti (2004): does a bad economic year make civil war more likely? Replication and critical evaluation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="measure">
+    <h1>When the rains fail</h1>
+    <p class="deck">In much of Africa, a dry year means a poor harvest and a poorer country. Does it also make civil war more likely? A replication of Miguel, Satyanath and Sergenti (2004).</p>
+  </div>
+
+  <figure class="wide ledger-figure">
+    <div class="controls" role="group" aria-label="Sort countries">
+      <span class="control-label" id="sort-label">Order countries by</span>
+      <div class="seg" role="radiogroup" aria-labelledby="sort-label">
+        <button type="button" role="radio" aria-checked="true" data-sort="name">Name</button>
+        <button type="button" role="radio" aria-checked="false" data-sort="conflict">Years in conflict</button>
+        <button type="button" role="radio" aria-checked="false" data-sort="swing">Rainfall swings</button>
+      </div>
+    </div>
+    <div class="ledger-wrap">
+      <svg id="ledger" role="img" aria-labelledby="ledger-title ledger-desc">
+        <title id="ledger-title">Rainfall and civil conflict, 41 African countries, 1981 to 1999</title>
+        <desc id="ledger-desc">Each row is a country and each column a year. Brown cells were drier than the year before, blue cells wetter. A dark dot marks a year with civil conflict.</desc>
+      </svg>
+    </div>
+    <figcaption>
+      <span class="legend">
+        <span class="ramp" aria-hidden="true"></span>
+        <span class="ramp-labels"><span>Drier than the year before</span><span>Wetter</span></span>
+      </span>
+      <span class="legend-item"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="3" class="dot-minor"/></svg> Civil conflict (25+ battle deaths)</span>
+      <span class="legend-item"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" class="dot-war"/></svg> War (1,000+ deaths)</span>
+    </figcaption>
+  </figure>
+</header>
+
+<main>
+
+<section class="measure summary" aria-labelledby="summary-h">
+  <h2 id="summary-h">The study in one minute</h2>
+  <p><strong>The question.</strong> Poor countries fight more civil wars. But does poverty cause conflict, or does conflict cause poverty? Both stories fit the same correlation, so the authors need a source of economic ups and downs that has nothing to do with politics.</p>
+  <p><strong>Their idea.</strong> Rain. In sub-Saharan Africa, farming depends on rainfall and almost no cropland is irrigated. A wetter year lifts the harvest and the whole economy; a dry year pulls it down. Since nobody controls the weather, rainfall works like a natural experiment.</p>
+  <p><strong>What they find.</strong> When growth falls by five percentage points, the chance of civil conflict in the following year rises by about 12 points, almost half of the average risk of 27%.</p>
+  <p><strong>What we find when we check it.</strong> We reproduce every number. But rain moves the economy only a little, and that makes the estimate fragile: the evidence is weaker than the paper suggests, and a small direct effect of rain on fighting would be enough to erase it. The direction is believable, the size much less so.</p>
+</section>
+
+<section class="measure" aria-labelledby="rain-h">
+  <h2 id="rain-h">Wetter years are richer years</h2>
+  <p>The method only works if rain really moves the economy. Each dot below is one country in one year. Both axes compare that year with what is normal for the country, so the chart shows surprises, not differences between rich and poor countries.</p>
+</section>
+
+<figure class="wide chart-figure">
+  <div class="controls">
+    <label class="control-label" for="country-pick">Highlight a country</label>
+    <select id="country-pick"><option value="">None</option></select>
+  </div>
+  <div class="chart-wrap"><svg id="scatter" role="img" aria-labelledby="scatter-title"><title id="scatter-title">Rainfall surprises and growth surprises, country-years</title></svg></div>
+  <figcaption id="scatter-caption"></figcaption>
+</figure>
+
+<section class="measure" aria-labelledby="effect-h">
+  <h2 id="effect-h">After a bad year, conflict becomes more likely</h2>
+  <p>The table compares three ways of estimating how growth affects the chance of conflict. The simple comparison uses all ups and downs in growth, including those caused by conflict itself. The paper's method uses only the part of growth that rain explains. The third column repeats this with rainfall measured in levels instead of yearly changes, as the economist Antonio Ciccone proposed.</p>
+</section>
+
+<figure class="wide table-figure">
+  <div class="controls">
+    <div class="control">
+      <span class="control-label" id="outcome-label">Count as conflict</span>
+      <div class="seg" role="radiogroup" aria-labelledby="outcome-label">
+        <button type="button" role="radio" aria-checked="true" data-outcome="any_prio">25+ battle deaths</button>
+        <button type="button" role="radio" aria-checked="false" data-outcome="war_prio">1,000+ deaths</button>
+      </div>
+    </div>
+    <div class="control">
+      <label class="control-label" for="drop-pick">Leave out a country</label>
+      <select id="drop-pick"><option value="all">Keep all 41</option></select>
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table id="results">
+      <caption class="visually-hidden">Estimated effect of economic growth on the probability of civil conflict</caption>
+      <thead>
+        <tr>
+          <th scope="col"></th>
+          <th scope="col">Simple comparison</th>
+          <th scope="col">Using rain<span class="th-sub">the paper's method</span></th>
+          <th scope="col">Using rain levels<span class="th-sub">Ciccone's version</span></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="readout" id="table-readout" aria-live="polite"></p>
+  <figcaption>Coefficients from linear probability models with country fixed effects and country-specific trends; standard errors clustered by country in brackets. Stars mark statistical significance: * 10%, ** 5%, *** 1%. The robust test (Anderson&ndash;Rubin) stays valid when rain explains growth only weakly.</figcaption>
+</figure>
+
+<section class="measure" aria-labelledby="fragile-h">
+  <h2 id="fragile-h">How much would it take to break the result?</h2>
+  <p>The method assumes that rain affects conflict only through the economy. But rain could matter on its own: floods cut off remote regions, mud slows down armies, droughts set herders and farmers against each other over water. Because rain moves growth only a little, even a small direct effect of this kind gets blown up in the estimate.</p>
+  <p>Drag the slider to assume such a direct effect and watch the estimated effect of last year's growth.</p>
+</section>
+
+<figure class="wide chart-figure">
+  <div class="controls slider-controls">
+    <label class="control-label" for="delta">Assumed direct effect of rain on conflict</label>
+    <input type="range" id="delta" min="-0.15" max="0.05" step="0.0025" value="0">
+    <output for="delta" id="delta-out"></output>
+  </div>
+  <div class="chart-wrap"><svg id="sens" role="img" aria-labelledby="sens-title"><title id="sens-title">Estimated effect of last year's growth for different assumed direct effects of rainfall</title></svg></div>
+  <p class="readout" id="sens-readout" aria-live="polite"></p>
+</figure>
+
+<section class="measure questions" aria-labelledby="q-h">
+  <h2 id="q-h">Test yourself</h2>
+  <p>Three exam-style questions, from easier to harder. Try them before opening the answers.</p>
+  <ol>
+    <li>
+      <p>A researcher regresses civil conflict on GDP growth with OLS, using country fixed effects and country-specific trends. Name two reasons why the coefficient on growth does not measure the causal effect, and state the direction of each bias. The OLS estimate turns out close to zero, while the IV estimate is about $-2.5$. Which source of bias is consistent with this pattern?</p>
+      <details>
+        <summary>Show answer</summary>
+        <p>Reverse causality: conflict destroys output, which creates a negative correlation even if growth had no effect, so OLS is pushed down. Omitted variables: weak institutions $w$ raise conflict ($\gamma &gt; 0$) and go along with lower growth ($\lambda &lt; 0$), so $E(\hat\beta^{OLS}) = \beta + \gamma\lambda &lt; \beta$, again too negative. Both biases would make OLS <em>more</em> negative than the truth. An OLS estimate near zero therefore points to classical measurement error in GDP growth, which attenuates OLS towards zero. IV corrects this as long as the measurement error is unrelated to rainfall.</p>
+      </details>
+    </li>
+    <li>
+      <p>The authors instrument growth with rainfall growth. State the two conditions the instrument must satisfy and say which one can be tested. The first stage gives a coefficient of 0.049 and an $F$-statistic of 4.49; the reduced-form effect of lagged rainfall growth on conflict is $-0.122$. Compute the implied IV estimate and explain what the low $F$-statistic means for this estimate and its standard error.</p>
+      <details>
+        <summary>Show answer</summary>
+        <p>Relevance, $\operatorname{Cov}(\Delta R, \text{growth}) \neq 0$, which is tested in the first stage, and exclusion, $\operatorname{Cov}(\Delta R, \varepsilon) = 0$: rainfall affects conflict only through growth, which cannot be tested. In the just-identified case the IV estimate is the ratio of reduced form to first stage, $-0.122/0.049 \approx -2.5$. With $F = 4.49 &lt; 10$ the instrument is weak: 2SLS is biased towards OLS, its standard errors are too small and $t$-tests reject too often. Weak-instrument-robust inference such as the Anderson&ndash;Rubin test is needed; here it rejects only at the 10% level ($p = 0.052$).</p>
+      </details>
+    </li>
+    <li>
+      <p>Ciccone (2011) argues that rainfall growth is a poor measure of rainfall shocks. (a) Using $\Delta R_{i,t-1} \approx \log R_{i,t-1} - \log R_{i,t-2}$, explain why mean reversion in rainfall is a problem. (b) Write down a regression in log rainfall levels that nests the authors' specification and state the restriction that the growth specification imposes. (c) Suppose instead that rainfall also lowers conflict directly by $\delta$. Derive the probability limit of the IV estimator and explain why a weak first stage makes this violation more serious.</p>
+      <details>
+        <summary>Show answer</summary>
+        <p>(a) A negative value can mean a drought in $t-1$, or simply an unusually wet year in $t-2$ followed by a normal year. The instrument mixes real negative shocks with returns to normal.</p>
+        <p>(b) $\text{conflict}_{it} = a_i + \beta_0 \log R_{it} + \beta_1 \log R_{i,t-1} + \beta_2 \log R_{i,t-2} + d_i t + u_{it}$. The growth specification imposes $\beta_1 + \beta_2 = 0$. In the data, $\hat\beta_1 = -0.115$ and $\hat\beta_2 = 0.110$, and the restriction is not rejected ($p = 0.966$).</p>
+        <p>(c) $\operatorname{plim}\hat\gamma^{IV} = \gamma + \dfrac{\operatorname{Cov}(\Delta R, e)}{\operatorname{Cov}(\Delta R, \text{growth})}$. The direct effect enters the numerator, the first stage is the denominator. When the denominator is small, the bias is large: with a first stage of 0.049, a direct effect of only $-0.025$ already makes the estimate statistically insignificant.</p>
+      </details>
+    </li>
+  </ol>
+</section>
+
+</main>
+
+<footer class="measure">
+  <p>Based on Miguel, E., Satyanath, S., and Sergenti, E. (2004), &ldquo;Economic Shocks and Civil Conflict: An Instrumental Variables Approach,&rdquo; <cite>Journal of Political Economy</cite> 112(4), 725&ndash;753. Data: the authors' replication files on <a href="https://doi.org/10.7910/DVN/27324">Harvard Dataverse</a>. Extension based on Ciccone (2011) and Miguel and Satyanath (2011), <cite>American Economic Journal: Applied Economics</cite> 3(4).</p>
+  <p>All estimates on this page are computed from the replication data with the code in our <a href="https://github.com/aiganyshaltaeva-code/s3-replication-mss2004">replication repository</a>. Empirical Methods, University of Zurich, fall 2026.</p>
+</footer>
+
+<div id="tooltip" role="tooltip" hidden></div>
+
+<script>
+  window.MathJax = { tex: { inlineMath: [['$', '$']] }, svg: { fontCache: 'global' } };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
