@@ -1,0 +1,21 @@
+\begin{tabular}{lcc}
+\toprule
+ & Estimate (SE) / statistic & $p$-value \\
+\midrule
+\multicolumn{3}{l}{\textit{Panel A: Placebo (first stage incl.\ future rainfall growth)}} \\
+Rainfall growth, $t+1$ & 0.0006 (0.019) & 0.974 \\
+\multicolumn{3}{l}{\textit{Panel B: Weak-instrument diagnostics (benchmark)}} \\
+First-stage $F$: growth$_t$ / growth$_{t-1}$ & 4.49 / 3.64 &  \\
+Sanderson--Windmeijer $F$: growth$_t$ / growth$_{t-1}$ & 9.30 / 7.21 &  \\
+Anderson--Rubin test, $H_0\!: \gamma_0=\gamma_1=0$ & $F$ = 3.20 & 0.052 \\
+\multicolumn{3}{l}{\textit{Panel C: Sensitivity to a direct effect $\delta$ of $\Delta R_{i,t-1}$}} \\
+$\delta$ at which 95\% CI of $\gamma_1$ includes 0 & -0.025 &  \\
+$\delta$ at which $\hat\gamma_1 = 0$ & -0.110 &  \\
+\multicolumn{3}{l}{\textit{Panel D: Reduced form in log rainfall levels (Ciccone)}} \\
+$\log R_t$ & -0.076 (0.065) & 0.245 \\
+$\log R_{t-1}$ & -0.115 (0.076) & 0.139 \\
+$\log R_{t-2}$ & 0.110 (0.079) & 0.172 \\
+Test $\beta_1+\beta_2=0$ & -0.006 (0.128) & 0.966 \\
+Hansen $J$ (IV with levels) & 0.38 & 0.538 \\
+\bottomrule
+\end{tabular}
